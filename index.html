@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hearts animation -->
+<div class="hearts"></div>
+
+<div class="card">
+    <h1>❤️ Hi My Love ❤️</h1>
+
+    <p class="message">
+        From the moment you came into my life,  
+        everything became brighter and more beautiful.  
+        You mean the world to me 🌹
+    </p>
+
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClicked()">YES 💖</button>
+        <button class="no" onmouseover="moveButton()">NO 🙈</button>
+    </div>
+
+    <p id="response"></p>
+</div>
+
+<script>
+function yesClicked() {
+    document.getElementById("response").innerHTML =
+        "Yaaay!! 😍💍 I knew you’d say YES! I love you forever 💖";
+}
+
+function moveButton() {
+    const btn = document.querySelector(".no");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "%";
+    btn.style.top = Math.random() * 80 + "%";
+}
+
+// Create floating hearts
+const heartsContainer = document.querySelector('.hearts');
+for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heartsContainer.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
